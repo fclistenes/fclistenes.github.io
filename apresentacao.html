@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação | Fábio Clístenes</title>
+<meta name="description" content="Apresentação profissional do acompanhamento com Fábio Clístenes, personal trainer.">
+<meta name="theme-color" content="#0a1526">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Apresentação | Fábio Clístenes, Personal Trainer">
+<meta property="og:description" content="Como funciona o acompanhamento, modalidades, planos e próximos passos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: pilha de "páginas" numeradas (01–11), como um documento que se rola no celular; capa e fechamento escuros, miolo alternando claro/escuro */
+  :root {
+    --navy: #0a1526;
+    --navy-2: #10203a;
+    --line-d: #1e3253;
+    --paper: #f3f6f8;
+    --paper-2: #e6ecf1;
+    --line-l: #d3dce5;
+    --ink: #152e51;
+    --ink-muted: #5b6b80;
+    --text-d: #eef3f8;
+    --muted-d: #93a4bb;
+    --accent: #59eb78;
+    --display: "Saira", "Arial Narrow", sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: #060d18; font-family: var(--body); font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .deck { max-width: 560px; margin: 0 auto; padding: 16px 12px 40px; display: flex; flex-direction: column; gap: 16px; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* Página */
+  .page { position: relative; border-radius: 18px; overflow: hidden; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; }
+  .page.dark { background: var(--navy-2); color: var(--text-d); }
+  .page[hidden] { display: none; }
+  .page-body { padding: 26px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .page-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: #c8d3e1; font-size: 11px; padding: 0 0 0 20px; height: 34px; }
+  .page.dark .page-foot { background: #071022; }
+  .page-foot b { background: var(--accent); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 14px; height: 100%; display: grid; place-items: center; padding: 0 16px 0 22px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); font-variant-numeric: tabular-nums; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: .98; text-transform: uppercase; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  .slash { font-family: var(--display); font-weight: 800; font-style: italic; color: var(--accent); font-size: 22px; letter-spacing: -.08em; line-height: 1; padding-top: 6px; }
+  .page:not(.dark) .slash { color: #2fc451; }
+  .intro { margin: -8px 0 0; color: var(--ink-muted); max-width: 46ch; }
+  .page.dark .intro { color: var(--muted-d); }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; margin: 0; line-height: 1.1; letter-spacing: .01em; }
+  p { margin: 0; }
+  .muted { color: var(--ink-muted); }
+  .page.dark .muted { color: var(--muted-d); }
+
+  /* Capa */
+  .cover { background: var(--navy); color: var(--text-d); }
+  .cover .page-body { padding-top: 34px; gap: 22px; background-image: radial-gradient(90% 60% at 80% 0%, rgba(89,235,120,.16), transparent 60%); }
+  .cover-mark { width: 74px; }
+  .eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .3em; font-size: 12px; color: var(--accent); }
+  .cover h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 13vw, 62px); line-height: .9; text-transform: uppercase; margin: 6px 0 0; }
+  .cover .cref { font-size: 12px; color: var(--muted-d); letter-spacing: .08em; margin-top: 8px; }
+  .tag-pill { align-self: flex-start; background: var(--accent); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; border-radius: 4px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-d); }
+  .pillars div { padding: 14px 6px 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: 13px; text-transform: uppercase; line-height: 1.2; letter-spacing: .03em; }
+  .pillars div + div { border-left: 1px solid var(--line-d); }
+
+  /* Sobre */
+  .facts { display: flex; flex-direction: column; gap: 12px; }
+  .fact { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+  .fi { width: 34px; height: 34px; border-radius: 8px; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
+  .fi svg { width: 18px; height: 18px; }
+  .fact strong { display: block; font-size: 14px; }
+  .fact span { font-size: 13px; color: var(--ink-muted); }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--ink); border-radius: 14px; padding: 16px; color: var(--text-d); }
+  .numbers b { display: block; font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--accent); line-height: 1; }
+  .numbers span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-d); }
+  .quote { grid-column: 1 / -1; font-style: italic; font-size: 14px; color: #c8d3e1; border-top: 1px solid var(--line-d); padding-top: 12px; }
+
+  /* Metodologia */
+  .method { display: flex; flex-direction: column; gap: 0; }
+  .m-step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-d); }
+  .m-step:last-child { border-bottom: 1px solid var(--line-d); }
+  .m-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--ink); display: grid; place-items: center; }
+  .m-ico svg { width: 20px; height: 20px; }
+  .m-step strong { display: block; font-size: 15px; }
+  .m-step span { font-size: 13px; color: var(--muted-d); }
+  .expect { background: var(--navy); border-radius: 14px; padding: 16px; }
+  .expect h3 { color: var(--accent); font-size: 16px; margin-bottom: 8px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+  .checks li { display: flex; gap: 8px; }
+  .checks li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+  /* Como funciona */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st { background: var(--paper-2); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .st:last-child { grid-column: 1 / -1; }
+  .st b { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--ink); }
+  .st strong { font-size: 14px; }
+  .st span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+  .logi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: var(--ink); color: var(--text-d); border-radius: 12px; padding: 14px; font-size: 12.5px; line-height: 1.4; }
+  .logi h4 { margin: 0 0 4px; font-family: var(--display); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+  /* Modalidades / Para quem */
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .mcard { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 16px; border-radius: 14px; background: var(--paper-2); }
+  .page.dark .mcard { background: var(--navy); }
+  .mcard .big { width: 54px; height: 54px; border-radius: 12px; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
+  .page.dark .mcard .big { background: var(--accent); color: var(--ink); }
+  .mcard .big svg { width: 26px; height: 26px; }
+  .mcard small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #2fc451; font-weight: 700; margin: 2px 0 6px; }
+  .page.dark .mcard small { color: var(--accent); }
+  .mcard p { font-size: 13.5px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .who div { background: var(--navy); border: 1px solid var(--line-d); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .who div:first-child { grid-column: 1 / -1; border-color: var(--accent); }
+  .who strong { font-family: var(--display); text-transform: uppercase; font-size: 16px; line-height: 1.1; }
+  .who span { font-size: 12.5px; color: var(--muted-d); line-height: 1.4; }
+
+  /* Planos */
+  .plans { display: flex; flex-direction: column; gap: 12px; }
+  .plan { display: grid; grid-template-columns: 52px 1fr; border-radius: 14px; overflow: hidden; background: var(--ink); color: var(--text-d); }
+  .plan .side { background: var(--accent); color: var(--ink); display: grid; place-items: center; }
+  .plan .side svg { width: 24px; height: 24px; }
+  .plan .main { padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .plan .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .plan .top h3 { font-size: 21px; }
+  .reco { background: var(--accent); color: var(--ink); font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; }
+  .plan .desc { font-size: 12.5px; color: var(--muted-d); }
+  .plan .inc { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .prices div { background: rgba(255,255,255,.05); border-radius: 8px; padding: 8px; text-align: center; }
+  .prices small { display: block; font-size: 10.5px; color: var(--muted-d); }
+  .prices b { font-family: var(--display); font-size: 17px; font-variant-numeric: tabular-nums; }
+  .trial { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--paper-2); border-radius: 12px; padding: 14px 16px; }
+  .trial b { font-family: var(--display); font-size: 22px; white-space: nowrap; }
+
+  /* Combinados */
+  .rules { display: flex; flex-direction: column; }
+  .rule { display: grid; grid-template-columns: 28px 112px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line-l); align-items: start; font-size: 13px; }
+  .rule:last-child { border-bottom: 1px solid var(--line-l); }
+  .rule i { font-style: normal; width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--accent); font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+  .rule strong { font-size: 13.5px; }
+  .rule span { color: var(--ink-muted); line-height: 1.45; }
+
+  /* Depoimentos */
+  .testis { display: flex; flex-direction: column; gap: 12px; }
+  .testi { background: var(--navy); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px; }
+  .testi p { font-size: 14.5px; font-style: italic; }
+  .testi span { display: block; margin-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .q { background: var(--paper-2); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .q strong { font-size: 13.5px; display: flex; gap: 8px; line-height: 1.3; }
+  .q strong::before { content: "?"; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--accent); color: var(--ink); font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+  .q span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+
+  /* Fechamento */
+  .close { background: var(--navy); color: var(--text-d); }
+  .close .page-body { background-image: radial-gradient(90% 60% at 20% 100%, rgba(89,235,120,.16), transparent 60%); }
+  .close h2 { font-size: 46px; }
+  .contacts { display: flex; flex-direction: column; gap: 10px; }
+  .contact { display: flex; flex-direction: column; border-top: 1px solid var(--line-d); padding-top: 10px; }
+  .contact small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .contact a, .contact span { font-family: var(--display); font-weight: 700; font-size: 20px; text-decoration: none; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 12px; padding: 15px; }
+  .btn.wa { background: #25d366; color: #05240f; }
+  .btn.ghost { border: 1.5px solid var(--line-d); color: var(--text-d); }
+
+  @media (max-width: 400px) {
+    .faq, .steps { grid-template-columns: 1fr; }
+    .rule { grid-template-columns: 28px 1fr; }
+    .rule span { grid-column: 2; }
+    .logi { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- 01 CAPA -->
+  <section class="page cover" aria-label="Capa">
+    <div class="page-body">
+      <img class="cover-mark" src="data:image/png;base64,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" alt="Logo Fábio Clístenes">
+      <div>
+        <div class="eyebrow">PERSONAL TRAINER</div>
+        <h1 class="js-name">Fábio Clístenes</h1>
+        <p class="cref js-cref">CREF 006965-G/PB</p>
+      </div>
+      <span class="tag-pill">Apresentação profissional</span>
+      <div class="pillars"><div>Treino<br>individual</div><div>Base<br>científica</div><div>Acompanhamento<br>de perto</div></div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>01</b></div>
+  </section>
+
+  <!-- 02 SOBRE MIM -->
+  <section class="page" aria-labelledby="t2">
+    <div class="page-body">
+      <div class="head"><h2 id="t2">Sobre mim</h2><span class="slash">///</span></div>
+      <p class="intro">Sou o <span class="js-first">Fábio</span>, personal trainer. Monto treinos individualizados com base em evidências científicas, para você ter resultado com segurança e conseguir manter a rotina.</p>
+      <div class="facts">
+        <div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><strong>Formação</strong><span class="js-formacao">Educação Física · CREF 006965-G/PB</span></div></div>
+        <div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg></span><div><strong>Especialidades</strong><span>Hipertrofia e emagrecimento · Grupos especiais</span></div></div>
+        <div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M3 9v6M21 9v6M6.5 5v14M17.5 5v14"/></svg></span><div><strong>Experiência</strong><span>Alunos de diferentes idades, objetivos e condições de saúde</span></div></div>
+      </div>
+      <div class="numbers">
+        <div><b class="js-anos">8+</b><span>anos de experiência</span></div>
+        <div><b>100%</b><span>treinos individuais</span></div>
+        <p class="quote">"Treino com você, no seu ritmo, com segurança e constância."</p>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>02</b></div>
+  </section>
+
+  <!-- 03 METODOLOGIA -->
+  <section class="page dark" aria-labelledby="t3">
+    <div class="page-body">
+      <div class="head"><h2 id="t3">Metodologia</h2><span class="slash">///</span></div>
+      <p class="intro">Um processo organizado, ajustado a você e baseado no que a ciência do treinamento mostra que funciona.</p>
+      <div class="method">
+        <div class="m-step"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><strong>Avaliação</strong><span>Histórico, objetivo, rotina, medidas e testes de movimento.</span></div></div>
+        <div class="m-step"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><strong>Planejamento</strong><span>Treino periodizado com volume, intensidade e frequência certos para você.</span></div></div>
+        <div class="m-step"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><strong>Execução</strong><span>Técnica corrigida, cargas registradas e progressão semana a semana.</span></div></div>
+        <div class="m-step"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><div><strong>Evolução</strong><span>Reavaliações periódicas. Se o resultado parou, o plano muda.</span></div></div>
+      </div>
+      <div class="expect">
+        <h3>O que você pode esperar</h3>
+        <ul class="checks">
+          <li>Aulas organizadas e com objetivo claro</li>
+          <li>Execução segura em cada exercício</li>
+          <li>Progressão planejada, sem treino aleatório</li>
+          <li>Comunicação próxima entre as aulas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>03</b></div>
+  </section>
+
+  <!-- 04 COMO FUNCIONA -->
+  <section class="page" aria-labelledby="t4">
+    <div class="page-body">
+      <div class="head"><h2 id="t4">Como funciona</h2><span class="slash">///</span></div>
+      <p class="intro">Do primeiro contato à reavaliação, cada etapa tem um objetivo.</p>
+      <div class="steps">
+        <div class="st"><b>01</b><strong>Primeiro contato</strong><span>Você responde o questionário e conversamos pelo WhatsApp.</span></div>
+        <div class="st"><b>02</b><strong>Avaliação inicial</strong><span>Anamnese, medidas, fotos e testes para definir o ponto de partida.</span></div>
+        <div class="st"><b>03</b><strong>Planejamento</strong><span>Monto seu programa com metas para as próximas semanas.</span></div>
+        <div class="st"><b>04</b><strong>Treinos</strong><span>Aulas com orientação em cada série e ajustes de carga.</span></div>
+        <div class="st"><b>05</b><strong>Reavaliação</strong><span>A cada ciclo comparamos medidas, cargas e fotos e ajustamos o plano.</span></div>
+      </div>
+      <div class="logi">
+        <div><h4>Onde</h4>Academia, condomínio, em casa ou online</div>
+        <div><h4>O que levar</h4>Roupa confortável, tênis, toalha e garrafa de água</div>
+        <div><h4>Entre as aulas</h4>Suporte pelo WhatsApp</div>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>04</b></div>
+  </section>
+
+  <!-- 05 MODALIDADES -->
+  <section class="page dark" aria-labelledby="t5">
+    <div class="page-body">
+      <div class="head"><h2 id="t5">Modalidades</h2><span class="slash">///</span></div>
+      <div class="cards">
+        <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M3 9v6M21 9v6M6.5 5v14M17.5 5v14"/></svg></span><div><h3>Presencial</h3><small>Academia · Condomínio · Casa</small><p>Estou ao seu lado em cada série, corrigindo técnica e ajustando a carga na hora.</p></div></div>
+        <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h3>Consultoria online</h3><small>App · Vídeos · Check-ins</small><p>Treino no app com vídeo de cada exercício, check-ins semanais e ajustes. Para quem tem rotina corrida ou treina sozinho.</p></div></div>
+        <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span><div><h3>Dupla ou grupo</h3><small>Treino compartilhado</small><p>Treine com amigo, parceiro(a) ou família, com atenção individual e valor dividido.</p></div></div>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>05</b></div>
+  </section>
+
+  <!-- 06 PARA QUEM É -->
+  <section class="page dark" aria-labelledby="t6">
+    <div class="page-body">
+      <div class="head"><h2 id="t6">Para quem é</h2><span class="slash">///</span></div>
+      <p class="intro">Para quem quer resultado com orientação de verdade, em qualquer ponto de partida.</p>
+      <div class="who">
+        <div><strong>Hipertrofia e emagrecimento</strong><span>Ganhar músculo, perder gordura ou os dois, com método e progressão.</span></div>
+        <div><strong>Idosos</strong><span>Força, equilíbrio e autonomia para o dia a dia.</span></div>
+        <div><strong>Hipertensos e diabéticos</strong><span>Treino seguro, com controle de intensidade.</span></div>
+        <div><strong>Iniciantes</strong><span>Começar do zero, aprendendo a técnica certa.</span></div>
+        <div><strong>Rotina corrida</strong><span>Treinos eficientes que cabem na sua agenda.</span></div>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>06</b></div>
+  </section>
+
+  <!-- 07 PLANOS -->
+  <section class="page" aria-labelledby="t7">
+    <div class="page-body">
+      <div class="head"><h2 id="t7">Planos</h2><span class="slash">///</span></div>
+      <p class="intro">Escolha pela frequência semanal e pelo tempo de compromisso.</p>
+      <div class="plans" id="plans"></div>
+      <div class="trial"><div><h3>Aula experimental</h3><p class="muted" style="font-size:13px">Conheça o treino antes de fechar.</p></div><b id="trial"></b></div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>07</b></div>
+  </section>
+
+  <!-- 08 COMBINADOS -->
+  <section class="page" aria-labelledby="t8">
+    <div class="page-body">
+      <div class="head"><h2 id="t8">Combinados</h2><span class="slash">///</span></div>
+      <p class="intro">Regras simples para o treino render e a agenda funcionar para todos.</p>
+      <div class="rules">
+        <div class="rule"><i>1</i><strong>Faltas e reposição</strong><span>Falta avisada com 24 h de antecedência pode ser reposta na mesma semana, conforme agenda.</span></div>
+        <div class="rule"><i>2</i><strong>Atrasos</strong><span>O horário é reservado para você. O tempo de atraso é descontado da aula.</span></div>
+        <div class="rule"><i>3</i><strong>Cancelamento</strong><span>Aula cancelada com menos de 24 h conta como realizada.</span></div>
+        <div class="rule"><i>4</i><strong>Viagens</strong><span>Avise com antecedência: envio um treino para fazer onde estiver.</span></div>
+        <div class="rule"><i>5</i><strong>Feriados</strong><span>Aulas em feriados são combinadas com antecedência.</span></div>
+        <div class="rule"><i>6</i><strong>Pagamento</strong><span>Feito no início de cada ciclo para garantir o seu horário.</span></div>
+        <div class="rule"><i>7</i><strong>Uso de imagem</strong><span>Fotos e vídeos só são publicados com a sua autorização.</span></div>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b>08</b></div>
+  </section>
+
+  <!-- 09 DEPOIMENTOS (só aparece se houver depoimentos no CONFIG) -->
+  <section class="page dark" aria-labelledby="t9" id="pg-depo" hidden>
+    <div class="page-body">
+      <div class="head"><h2 id="t9">Depoimentos</h2><span class="slash">///</span></div>
+      <p class="intro">O que dizem os alunos que treinam comigo. Publicados com autorização.</p>
+      <div class="testis" id="testis"></div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
+  </section>
+
+  <!-- DÚVIDAS FREQUENTES -->
+  <section class="page" aria-labelledby="t10">
+    <div class="page-body">
+      <div class="head"><h2 id="t10">Dúvidas frequentes</h2><span class="slash">///</span></div>
+      <div class="faq">
+        <div class="q"><strong>Nunca treinei. Posso começar?</strong><span>Pode. O treino começa no seu nível e evolui conforme você se adapta.</span></div>
+        <div class="q"><strong>Quantas vezes por semana?</strong><span>Duas já trazem resultado. Três ou mais aceleram a evolução. Definimos juntos pela sua rotina.</span></div>
+        <div class="q"><strong>Onde são os treinos?</strong><span>Na academia, no condomínio, em casa ou online, conforme a modalidade.</span></div>
+        <div class="q"><strong>Em quanto tempo vejo resultado?</strong><span>Força e disposição melhoram nas primeiras semanas. Mudanças visíveis costumam aparecer entre 8 e 12 semanas de constância.</span></div>
+        <div class="q"><strong>E se eu faltar ou viajar?</strong><span>Faltas avisadas podem ser repostas, e em viagens você recebe um treino adaptado.</span></div>
+        <div class="q"><strong>Preciso fazer dieta?</strong><span>A alimentação faz diferença. Dou orientações gerais e indico nutricionista quando for preciso.</span></div>
+      </div>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="page close" aria-labelledby="t11">
+    <div class="page-body">
+      <div class="eyebrow">VAMOS COMEÇAR?</div>
+      <h2 id="t11">Agende sua avaliação</h2>
+      <p class="muted">Me chame no WhatsApp para marcar sua avaliação inicial e escolher o melhor plano.</p>
+      <div class="contacts">
+        <div class="contact"><small>WhatsApp</small><a class="js-wa" href="#" target="_blank" rel="noopener">Falar comigo</a></div>
+        <div class="contact"><small>Instagram</small><a class="js-insta" href="#" target="_blank" rel="noopener"></a></div>
+        <div class="contact"><small>Registro</small><span class="js-cref"></span></div>
+      </div>
+      <a class="btn wa js-wa" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <a class="btn ghost" id="site-link" href="./#avaliacao">Fazer o questionário gratuito</a>
+    </div>
+    <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
+  </section>
+
+</main>
+
+<script>
+  /* ============ CONFIGURAÇÃO — edite aqui ============ */
+  const CONFIG = {
+    nome: "Fábio Clístenes",
+    cref: "CREF 006965-G/PB",
+    formacao: "Educação Física · CREF 006965-G/PB",
+    anos: "8+",
+    waLink: "https://wa.me/message/F2J2VX6UT5POK1",
+    instagram: "fabioclistenespersonal",
+    // Preços por frequência semanal. Use "" para esconder uma frequência.
+    planos: [
+      { nome: "Mensal", desc: "Para começar com acompanhamento.", inclui: "Avaliação · Treino individual · Suporte",
+        precos: { "2x": "R$ —", "3x": "R$ —", "5x": "R$ —" } },
+      { nome: "Trimestral", recomendado: true, desc: "Para criar constância e ver resultado.", inclui: "Avaliação e reavaliação · App · Suporte",
+        precos: { "2x": "R$ —", "3x": "R$ —", "5x": "R$ —" } },
+      { nome: "Semestral", desc: "Para um ciclo completo de evolução.", inclui: "2 reavaliações · App · Prioridade de horário",
+        precos: { "2x": "R$ —", "3x": "R$ —", "5x": "R$ —" } }
+    ],
+    aulaExperimental: "R$ —",
+    // Depoimentos reais de alunos, com autorização. Ex.: { texto: "...", autor: "Maria, 54 anos" }
+    depoimentos: []
+  };
+  /* ==================================================== */
+
+  const all = (sel) => document.querySelectorAll(sel);
+  const ICONS = [
+    '<path d="M6.5 6.5h11M6.5 17.5h11M3 9v6M21 9v6M6.5 5v14M17.5 5v14"/>',
+    '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>'
+  ];
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  all(".js-name").forEach(e => e.textContent = CONFIG.nome);
+  all(".js-first").forEach(e => e.textContent = CONFIG.nome.split(" ")[0]);
+  all(".js-cref").forEach(e => e.textContent = CONFIG.cref);
+  all(".js-formacao").forEach(e => e.textContent = CONFIG.formacao);
+  all(".js-anos").forEach(e => e.textContent = CONFIG.anos);
+  all(".js-wa").forEach(e => e.href = CONFIG.waLink);
+  all(".js-insta").forEach(e => { e.href = "https://instagram.com/" + CONFIG.instagram; e.textContent = "@" + CONFIG.instagram; });
+  all(".js-foot").forEach(e => e.textContent = "@" + CONFIG.instagram);
+
+  document.getElementById("plans").innerHTML = CONFIG.planos.map((p, i) => {
+    const prices = Object.entries(p.precos).filter(([, v]) => v).map(([k, v]) =>
+      '<div><small>' + esc(k) + ' por semana</small><b>' + esc(v) + '</b></div>').join("");
+    return '<div class="plan"><div class="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[i % 3] + '</svg></div>' +
+      '<div class="main"><div class="top"><h3>' + esc(p.nome) + '</h3>' + (p.recomendado ? '<span class="reco">Recomendado</span>' : '') + '</div>' +
+      '<p class="desc">' + esc(p.desc) + '</p><div class="prices">' + prices + '</div><p class="inc">' + esc(p.inclui) + '</p></div></div>';
+  }).join("");
+  document.getElementById("trial").textContent = CONFIG.aulaExperimental;
+
+  if (CONFIG.depoimentos.length) {
+    document.getElementById("testis").innerHTML = CONFIG.depoimentos.map(d =>
+      '<div class="testi"><p>"' + esc(d.texto) + '"</p><span>' + esc(d.autor) + '</span></div>').join("");
+    document.getElementById("pg-depo").hidden = false;
+  }
+  // numeração automática das páginas visíveis
+  let n = 0;
+  all(".page").forEach(pg => { if (pg.hidden) return; n++; const b = pg.querySelector(".page-foot b"); if (b) b.textContent = String(n).padStart(2, "0"); });
+</script>
+</body>
+</html>
