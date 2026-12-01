@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apresentação | Fábio Clístenes</title>
+<title>Fábio Clístenes | Personal Trainer</title>
 <meta name="description" content="Apresentação profissional do acompanhamento com Fábio Clístenes, personal trainer.">
 <meta name="theme-color" content="#0a1526">
-<meta name="robots" content="noindex">
 <meta property="og:title" content="Apresentação | Fábio Clístenes, Personal Trainer">
 <meta property="og:description" content="Como funciona o acompanhamento, modalidades, planos e próximos passos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,6 +171,57 @@
   .btn.wa { background: #25d366; color: #05240f; }
   .btn.ghost { border: 1.5px solid var(--line-d); color: var(--text-d); }
 
+  /* Questionário */
+  #avaliacao { --bg: #0a1526; --surface: #0a1526; --line: #1e3253; --text: #eef3f8; --muted: #93a4bb; --accent-ink: #152e51; }
+  
+  #avaliacao .quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px 24px; scroll-margin-top: 16px; }
+  #avaliacao .quiz-top { display: flex; justify-content: flex-end; min-height: 18px; margin-bottom: 8px; }
+  #avaliacao .step-count { font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  #avaliacao .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+  #avaliacao .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+  #avaliacao .screen { animation: in .3s ease; }
+  @keyframes in { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  #avaliacao .quiz h3 { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+  #avaliacao .quiz h3 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .18em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+  #avaliacao .lead { color: var(--muted); margin: 0 0 18px; }
+  #avaliacao .hint { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.45; }
+  #avaliacao .opts { display: flex; flex-direction: column; gap: 10px; }
+  #avaliacao .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--bg);
+    border: 1.5px solid var(--line); color: var(--text); border-radius: 14px; padding: 14px 16px;
+    font: 500 16px var(--body); cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  #avaliacao .opt:hover { border-color: #3b5784; }
+  #avaliacao .opt .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #4a648e; display: grid; place-items: center; }
+  #avaliacao .opt.sel { border-color: var(--accent); background: rgba(89,235,120,.08); }
+  #avaliacao .opt.sel .dot { border-color: var(--accent); background: var(--accent); }
+  #avaliacao .opt.sel .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink); }
+  #avaliacao label.f { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; font-weight: 500; }
+  #avaliacao .quiz input, #avaliacao .quiz textarea {
+    width: 100%; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; color: var(--text);
+    font: 16px var(--body); padding: 13px 14px; margin: 0 0 16px; outline: none;
+  }
+  #avaliacao .quiz input:focus, #avaliacao .quiz textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(89,235,120,.2); }
+  #avaliacao .quiz textarea { min-height: 110px; resize: vertical; }
+  #avaliacao .nav { display: flex; gap: 10px; margin-top: 22px; }
+  #avaliacao .btn { flex: 1; border: none; border-radius: 14px; padding: 15px; font: 700 16px var(--body); cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+  #avaliacao .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  #avaliacao .btn.primary:disabled { opacity: .3; cursor: not-allowed; }
+  #avaliacao .btn.ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--line); flex: 0 0 auto; padding: 15px 18px; }
+  #avaliacao .btn.wa { background: #25d366; color: #05240f; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+  #avaliacao .perks { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 10px; }
+  #avaliacao .perks li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+  #avaliacao .perks li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  #avaliacao .err { color: #ffb38a; font-size: 14px; margin: -8px 0 12px; display: none; }
+  #avaliacao .done-box { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 18px 0; line-height: 1.5; font-size: 15px; }
+  #avaliacao .small { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 14px; }
+  #avaliacao .qsteps { margin: 0 0 20px 20px; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+  #avaliacao .ok { color: var(--accent); font-weight: 600; text-align: center; display: none; }
+  #avaliacao .privacy { font-size: 12px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+  #avaliacao .quiz { border: 0; padding: 0; background: transparent; }
+  .cover-cta { display: block; text-align: center; text-decoration: none; background: var(--accent); color: var(--ink); font-weight: 700; border-radius: 12px; padding: 14px; }
+
   @media (max-width: 400px) {
     .faq, .steps { grid-template-columns: 1fr; }
     .rule { grid-template-columns: 28px 1fr; }
@@ -193,6 +243,7 @@
         <p class="cref js-cref">CREF 006965-G/PB</p>
       </div>
       <span class="tag-pill">Apresentação profissional</span>
+      <a class="cover-cta" href="#avaliacao">Fazer avaliação gratuita</a>
       <div class="pillars"><div>Treino<br>individual</div><div>Base<br>científica</div><div>Acompanhamento<br>de perto</div></div>
     </div>
     <div class="page-foot"><span class="js-foot"></span><b>01</b></div>
@@ -346,6 +397,21 @@
     <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
   </section>
 
+  <!-- AVALIAÇÃO GRATUITA -->
+  <section class="page dark" aria-labelledby="tq" id="avaliacao">
+    <div class="page-body">
+      <div class="head"><h2 id="tq">Avaliação gratuita</h2><span class="slash">///</span></div>
+      <p class="intro">Responda em 2 minutos e me envie pelo WhatsApp.</p>
+    <div class="quiz" id="quiz">
+        <div class="quiz-top"><div class="step-count" id="stepCount"></div></div>
+        <div class="bar"><i id="barFill"></i></div>
+        <div id="app"></div>
+        <p class="privacy">Suas respostas são usadas apenas para avaliar seu acompanhamento.</p>
+      </div>
+      </div>
+    <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
+  </section>
+
   <!-- FECHAMENTO -->
   <section class="page close" aria-labelledby="t11">
     <div class="page-body">
@@ -358,7 +424,7 @@
         <div class="contact"><small>Registro</small><span class="js-cref"></span></div>
       </div>
       <a class="btn wa js-wa" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-      <a class="btn ghost" id="site-link" href="./#avaliacao">Fazer o questionário gratuito</a>
+      <a class="btn ghost" id="site-link" href="#avaliacao">Fazer o questionário gratuito</a>
     </div>
     <div class="page-foot"><span class="js-foot"></span><b class="js-num"></b></div>
   </section>
@@ -423,6 +489,185 @@
   // numeração automática das páginas visíveis
   let n = 0;
   all(".page").forEach(pg => { if (pg.hidden) return; n++; const b = pg.querySelector(".page-foot b"); if (b) b.textContent = String(n).padStart(2, "0"); });
+</script>
+<script>
+const QCFG = { trainer: CONFIG.nome.split(" ")[0], waLink: CONFIG.waLink };
+const $ = (id) => document.getElementById(id);
+/* Perguntas pontuadas (máx. 100 pontos) */
+const QUESTIONS = [
+  { id:"objetivo", title:"Qual é o seu principal objetivo hoje?", hint:"Escolha o que mais pesa para você agora.",
+    options:[["Emagrecer / perder gordura",5],["Ganhar massa muscular (hipertrofia)",5],["Perder gordura e ganhar músculo ao mesmo tempo",5],["Saúde, disposição e condicionamento",4],["Ainda não sei bem",1]] },
+  { id:"inicio", title:"Quando você quer começar?", hint:"Seja sincero(a), isso me ajuda a te atender no momento certo.",
+    options:[["Imediatamente, já estou decidido(a)",15],["Nas próximas 2 semanas",12],["Daqui a mais ou menos 1 mês",7],["Sem previsão, só estou pesquisando",2]] },
+  { id:"importancia", title:"De 0 a 10, quão importante é alcançar esse objetivo agora?", hint:"",
+    options:[["9 ou 10 – é prioridade na minha vida",15],["7 ou 8 – quero muito",10],["5 ou 6 – seria bom",5],["Menos de 5",1]] },
+  { id:"historico", title:"Você já tentou alcançar esse objetivo antes?", hint:"",
+    options:[["Sim, já tive personal ou consultoria",10],["Sim, várias vezes sozinho(a), sem o resultado que queria",8],["Comecei algumas vezes, mas parei",6],["Nunca tentei de verdade",4]] },
+  { id:"obstaculo", title:"O que mais te atrapalhou até hoje?", hint:"",
+    options:[["Falta de orientação / não saber o que fazer",5],["Falta de tempo",4],["Falta de constância / motivação",4],["Dores ou lesões",3],["Questão financeira",0]] },
+  { id:"frequencia", title:"Quantos dias por semana você consegue treinar?", hint:"Pensando na sua rotina real, não na ideal.",
+    options:[["4 dias ou mais",10],["3 dias",8],["2 dias",5],["1 dia ou menos",2]] },
+  { id:"investimento", title:"Quanto você está disposto(a) a investir por mês em um acompanhamento para chegar no seu objetivo?", hint:"",
+    options:[["Acima de R$ 600",20],["Entre R$ 300 e R$ 600",15],["Entre R$ 150 e R$ 300",8],["Menos de R$ 150",2]] },
+  { id:"decisao", title:"A decisão de contratar um acompanhamento depende só de você?", hint:"",
+    options:[["Sim, decido sozinho(a)",10],["Preciso conversar com alguém antes",5],["Depende de outra pessoa",2]] },
+  { id:"pronto", title:"Se o acompanhamento fizer sentido para você, estaria pronto(a) para começar ainda esta semana?", hint:"",
+    options:[["Sim!",10],["Talvez, quero entender melhor primeiro",5],["Não, só mais pra frente",0]] },
+];
+
+/* Perguntas informativas (sem pontuação) */
+const INFO = [
+  { id:"local", title:"Onde você pretende treinar?", hint:"",
+    options:[["Academia",0],["Em casa",0],["Ao ar livre",0],["Ainda não sei",0]] },
+  { id:"saude", title:"Você tem alguma lesão, dor ou condição de saúde que eu deva saber?", hint:"Ex.: dor no joelho, hipertensão, diabetes, cirurgia recente.",
+    options:[["Não",0],["Sim (vou contar na conversa)",0]] },
+];
+
+const STEPS = [
+  {type:"intro"},
+  {type:"contact"},
+  ...QUESTIONS.slice(0,6).map(q=>({type:"q",q,scored:true})),
+  {type:"q",q:INFO[0],scored:false},
+  {type:"q",q:INFO[1],scored:false},
+  ...QUESTIONS.slice(6).map(q=>({type:"q",q,scored:true})),
+  {type:"motivo"},
+  {type:"done"},
+];
+
+const answers = {};
+const contact = {nome:"",idade:"",insta:""};
+let motivo = "";
+let finalMsg = "";
+let i = 0;
+let started = false;
+const app = $("app");
+
+function qesc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function render(){
+  const s = STEPS[i];
+  const total = STEPS.length-2;
+  const pos = Math.min(Math.max(i,0),total);
+  $("barFill").style.width = (i===0?0:(pos/total)*100)+"%";
+  $("stepCount").textContent = (i>0 && s.type!=="done") ? `${pos} de ${total}` : "";
+  let h = "";
+
+  if(s.type==="intro"){
+    h = `<h3>Descubra se o meu <em>acompanhamento</em> é para você</h3>
+      <p class="lead">Leva cerca de 2 minutos. Com suas respostas eu entendo seu momento, seu objetivo e consigo te mostrar o caminho certo.</p>
+      <ul class="perks">
+        <li>Treino baseado em evidências científicas</li>
+        <li>Plano ajustado à sua rotina real</li>
+        <li>Acompanhamento próximo e individual</li>
+      </ul>
+      <div class="nav"><button class="btn primary" onclick="next()">Começar avaliação</button></div>`;
+  }
+  else if(s.type==="contact"){
+    h = `<h3>Primeiro, me conta quem é você</h3>
+      <p class="hint">Só para eu saber com quem vou conversar.</p>
+      <label class="f" for="nome">Seu nome *</label>
+      <input id="nome" autocomplete="name" value="${qesc(contact.nome)}" placeholder="Nome e sobrenome">
+      <label class="f" for="idade">Idade *</label>
+      <input id="idade" inputmode="numeric" maxlength="2" value="${qesc(contact.idade)}" placeholder="Ex.: 32">
+      <label class="f" for="insta">Seu @ no Instagram (opcional)</label>
+      <input id="insta" value="${qesc(contact.insta)}" placeholder="@seuperfil">
+      <div class="err" id="err">Preencha seu nome e uma idade válida.</div>
+      <div class="nav"><button class="btn ghost" onclick="back()">Voltar</button><button class="btn primary" onclick="saveContact()">Continuar</button></div>`;
+  }
+  else if(s.type==="q"){
+    const q = s.q, cur = answers[q.id];
+    h = `<h3>${qesc(q.title)}</h3>${q.hint?`<p class="hint">${qesc(q.hint)}</p>`:`<div style="height:12px"></div>`}
+      <div class="opts">${q.options.map((o,k)=>`<button class="opt ${cur===k?"sel":""}" onclick="pick('${q.id}',${k})"><span class="dot"></span>${qesc(o[0])}</button>`).join("")}</div>
+      <div class="nav"><button class="btn ghost" onclick="back()">Voltar</button><button class="btn primary" id="nx" ${cur===undefined?"disabled":""} onclick="next()">Continuar</button></div>`;
+  }
+  else if(s.type==="motivo"){
+    h = `<h3>Por que você quer mudar <em>agora</em>?</h3>
+      <p class="hint">Em uma ou duas frases. O que aconteceu que te fez buscar ajuda neste momento?</p>
+      <textarea id="motivo" placeholder="Ex.: Tenho um casamento em 4 meses e quero me sentir bem comigo mesma.">${qesc(motivo)}</textarea>
+      <div class="nav"><button class="btn ghost" onclick="back()">Voltar</button><button class="btn primary" onclick="saveMotivo()">Finalizar</button></div>`;
+  }
+  else if(s.type==="done"){
+    if(!finalMsg) finalMsg = buildMessage();
+    h = `<h3>Falta só <em>um passo</em>, ${qesc(contact.nome.split(" ")[0])}!</h3>
+      <p class="lead">Sua avaliação <strong style="color:var(--text)">ainda não foi enviada</strong>. Para ela chegar até mim:</p>
+      <ol class="qsteps">
+        <li>Toque no botão verde. Suas respostas são <strong>copiadas</strong> e o WhatsApp abre na minha conversa.</li>
+        <li>No WhatsApp, <strong>segure o dedo</strong> no campo de mensagem e toque em <strong>Colar</strong>.</li>
+        <li>Toque na <strong>setinha de enviar ➤</strong>.</li>
+      </ol>
+      <a class="btn wa" href="${QCFG.waLink}" target="_blank" rel="noopener" onclick="copyMsg()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Copiar respostas e abrir WhatsApp
+      </a>
+      <div class="small ok" id="copied">✓ Respostas copiadas! Agora é só colar e enviar no WhatsApp.</div>
+      <div class="done-box"><strong>Importante:</strong> se você só abrir o WhatsApp e não colar e enviar, eu não recebo suas respostas.</div>
+      <details class="small"><summary style="cursor:pointer">Não conseguiu colar? Toque aqui para ver suas respostas e copiar manualmente</summary>
+        <textarea id="msgbox" readonly style="margin-top:10px;min-height:220px;font-size:13px" onclick="this.select()">${qesc(finalMsg)}</textarea>
+      </details>
+      <div class="nav"><button class="btn ghost" onclick="back()">Voltar e editar</button></div>`;
+  }
+  app.innerHTML = `<section class="screen">${h}</section>`;
+  if(started){
+    const top = $("quiz").getBoundingClientRect().top;
+    if(top < 0 || top > window.innerHeight*0.4) $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  started = true;
+}
+
+function pick(id,k){
+  answers[id]=k;
+  document.querySelectorAll(".opt").forEach((b,idx)=>b.classList.toggle("sel",idx===k));
+  $("nx").disabled=false;
+  setTimeout(next,220);
+}
+function next(){ if(i<STEPS.length-1){i++;render();} }
+function back(){ if(i>0){i--;finalMsg="";render();} }
+function saveContact(){
+  contact.nome=$("nome").value.trim();
+  contact.idade=$("idade").value.trim();
+  contact.insta=$("insta").value.trim();
+  const ok = contact.nome.length>=2 && /^\d{2}$/.test(contact.idade) && +contact.idade>=14;
+  if(!ok){$("err").style.display="block";return;}
+  next();
+}
+function saveMotivo(){ motivo=$("motivo").value.trim(); next(); }
+
+function score(){ return QUESTIONS.reduce((t,q)=>t+(answers[q.id]!==undefined?q.options[answers[q.id]][1]:0),0); }
+
+function buildMessage(){
+  const ans = id => { const q=[...QUESTIONS,...INFO].find(x=>x.id===id); return answers[id]!==undefined?q.options[answers[id]][0]:"-"; };
+  const pts = score();
+  const code = "FA" + String(pts).padStart(3,"0") + "-" + Math.floor(10+Math.random()*89);
+  return [
+    `Olá, ${QCFG.trainer}! Acabei de responder a avaliação do acompanhamento.`,
+    ``,
+    `👤 ${contact.nome}, ${contact.idade} anos${contact.insta?" ("+contact.insta+")":""}`,
+    `🎯 Objetivo: ${ans("objetivo")}`,
+    `📅 Começar: ${ans("inicio")}`,
+    `🔥 Importância: ${ans("importancia")}`,
+    `🔁 Histórico: ${ans("historico")}`,
+    `🚧 Maior obstáculo: ${ans("obstaculo")}`,
+    `🏋️ Dias/semana: ${ans("frequencia")}`,
+    `📍 Local: ${ans("local")}`,
+    `🩺 Lesão/saúde: ${ans("saude")}`,
+    `💰 Investimento: ${ans("investimento")}`,
+    `🤝 Decisão: ${ans("decisao")}`,
+    `✅ Pronto(a) esta semana: ${ans("pronto")}`,
+    ``,
+    `💬 Por que agora: ${motivo||"-"}`,
+    ``,
+    `Protocolo: ${code}`
+  ].join("\n");
+}
+async function copyMsg(){
+  const box=$("copied");
+  try{ await navigator.clipboard.writeText(finalMsg); box.style.display="block"; }
+  catch(e){
+    const t=$("msgbox");
+    try{ t.closest("details").open=true; t.select(); document.execCommand("copy"); box.style.display="block"; }catch(_){}
+  }
+}
+render();
 </script>
 </body>
 </html>
