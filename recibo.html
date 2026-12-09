@@ -115,6 +115,8 @@
         <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option><option>Consultoria online (mensal)</option><option>Consultoria online (trimestral)</option></select></div>
       <div><label for="freq">Frequência</label>
         <select id="freq"><option value="2">2x por semana · 8 aulas</option><option value="3">3x por semana · 12 aulas</option><option value="5">5x por semana · 20 aulas</option></select></div>
+      <div><label for="pessoas">Pessoas no treino</label>
+        <select id="pessoas"><option value="1">1 (individual)</option><option value="2">2 (dupla)</option><option value="3">3 (grupo)</option><option value="4">4 (grupo)</option></select></div>
       <div><label for="valor">Valor do plano no Pix (R$)</label><input id="valor" type="text" inputmode="decimal"></div>
       <div><label for="pagamento">Forma de pagamento</label>
         <select id="pagamento"><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão de débito">Cartão de débito (+2%)</option><option value="Crédito à vista">Crédito à vista (+4%)</option><option value="Crédito em 2x">Crédito em 2x (+8%)</option><option value="Crédito em 3x">Crédito em 3x (+8%)</option></select></div>
@@ -188,13 +190,14 @@
       "Consultoria online (trimestral)": { 2: 160, 3: 160, 5: 160 }
     },
     aulasPorFreq: { 2: 8, 3: 12, 5: 20 },
+    extraPorPessoa: 0.5,   // dupla/grupo: cada pessoa a mais paga 50% do valor
     // acréscimo por forma de pagamento
     acrescimo: { "Pix": 0, "Dinheiro": 0, "Cartão de débito": 0.02, "Crédito à vista": 0.04, "Crédito em 2x": 0.08, "Crédito em 3x": 0.08 }
   };
   /* ==================================================== */
 
   const $ = (id) => document.getElementById(id);
-  const fields = ["aluno", "cpf", "modalidade", "plano", "freq", "valor", "pagamento", "dataPag", "inicio"];
+  const fields = ["pessoas", "aluno", "cpf", "modalidade", "plano", "freq", "valor", "pagamento", "dataPag", "inicio"];
 
   const brl = (n) => "R$\u00a0" + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const parseValor = (s) => { const v = parseFloat(String(s).replace(/\./g, "").replace(",", ".")); return isNaN(v) ? 0 : v; };
@@ -234,7 +237,8 @@
   // valor total do plano = valor mensal da tabela x meses
   function precoTabela() {
     const p = CONFIG.precos[$("plano").value];
-    return p ? p[$("freq").value] * mesesPlano() : 0;
+    const extra = 1 + CONFIG.extraPorPessoa * ((+$("pessoas").value || 1) - 1);
+    return p ? p[$("freq").value] * mesesPlano() * extra : 0;
   }
   function setValorTabela() { $("valor").value = precoTabela().toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
 
@@ -270,14 +274,18 @@
     $("r-extenso").textContent = extenso(valor);
     $("r-plano").textContent = online ? (plano.includes("trimestral") ? "plano trimestral de consultoria online" : "plano mensal de consultoria online") : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
     $("r-p").textContent = plano;
-    $("r-m").textContent = $("modalidade").value;
+    const np = +$("pessoas").value || 1;
+    $("r-m").textContent = $("modalidade").value + (np > 1 ? " (" + np + " pessoas)" : "");
     $("r-f").textContent = online ? "Ajustes mensais" : avulsa ? "—" : freqTxt;
     $("r-a").textContent = aulas;
     $("freq").disabled = avulsa || online;
     $("r-f-l").textContent = online ? "Acompanhamento" : "Frequência";
     $("r-pg").textContent = pag + (parc ? " de " + brl(valor / parc) : "");
-    $("r-break").hidden = !acr;
-    $("r-break").textContent = acr ? "Valor do plano " + brl(base) + " + acréscimo do cartão (" + Math.round(acr * 100) + "%) " + brl(valor - base) + " = " + brl(valor) + "." : "";
+    const partes = [];
+    if (np > 1) partes.push("Valor para " + np + " pessoas: plano + 50% por pessoa a mais (" + brl(base / np) + " por pessoa).");
+    if (acr) partes.push("Valor do plano " + brl(base) + " + acréscimo do cartão (" + Math.round(acr * 100) + "%) " + brl(valor - base) + " = " + brl(valor) + ".");
+    $("r-break").hidden = !partes.length;
+    $("r-break").textContent = partes.join(" ");
     $("r-dp").textContent = fmtData(toDate($("dataPag").value));
     $("r-ini").textContent = fmtData(ini);
     $("r-val-t").textContent = "Validade: " + dias + " dias" + (meses > 1 ? " (" + meses + " meses)" : "");
@@ -309,14 +317,15 @@
     ].join("\n");
   }
 
-  ["plano", "freq"].forEach(id => $(id).addEventListener("change", () => { setValorTabela(); update(); }));
+  ["plano", "freq", "pessoas"].forEach(id => $(id).addEventListener("change", () => { setValorTabela(); update(); }));
   $("plano").addEventListener("change", () => {
-    if ($("plano").value.startsWith("Consultoria")) { $("modalidade").value = "Consultoria online"; update(); }
+    if ($("plano").value.startsWith("Consultoria")) { $("modalidade").value = "Consultoria online"; $("pessoas").value = "1"; setValorTabela(); update(); }
     else if ($("modalidade").value === "Consultoria online") { $("modalidade").value = "Presencial"; update(); }
   });
   fields.forEach(id => $(id).addEventListener("input", update));
   fields.forEach(id => $(id).addEventListener("change", update));
 
+  $("pessoas").addEventListener("change", () => { if (+$("pessoas").value > 1 && !$("plano").value.startsWith("Consultoria")) { $("modalidade").value = "Dupla ou grupo"; update(); } });
   $("pdf").addEventListener("click", () => window.print());
   $("wa").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(textoWhats()); $("ok").textContent = "Recibo copiado. Cole na conversa do aluno no WhatsApp."; }
