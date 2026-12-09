@@ -149,11 +149,11 @@
         <div><small>Data do pagamento</small><b id="r-dp"></b></div>
       </div>
       <p class="break" id="r-break" hidden></p>
-      <div class="validity"><b>Validade: 30 dias</b>Este plano vale de <strong id="r-ini"></strong> a <strong id="r-fim"></strong>. As aulas devem ser realizadas dentro desse período.</div>
+      <div class="validity"><b id="r-val-t">Validade: 30 dias</b>Este plano vale de <strong id="r-ini"></strong> a <strong id="r-fim"></strong>. As aulas devem ser realizadas dentro desse período.</div>
       <div class="rules">
         <h3>Regras do acompanhamento</h3>
         <ol>
-          <li><strong>Validade:</strong> o plano contratado vale por 30 dias a partir da data de início. Aulas não realizadas nesse período não são acumuladas para o ciclo seguinte.</li>
+          <li><strong>Validade:</strong> o plano contratado vale por <span class="js-dias">30 dias</span> a partir da data de início. Aulas não realizadas nesse período não são acumuladas para o ciclo seguinte.</li>
           <li><strong>Faltas e reposição:</strong> falta avisada com 24 h de antecedência pode ser reposta na mesma semana, conforme a agenda.</li>
           <li><strong>Atrasos:</strong> o horário é reservado para o aluno. O tempo de atraso é descontado da aula.</li>
           <li><strong>Cancelamento:</strong> aula cancelada com menos de 24 h de antecedência conta como realizada.</li>
@@ -176,7 +176,8 @@
   /* ============ CONFIGURAÇÃO — edite aqui ============ */
   const CONFIG = {
     cidade: "João Pessoa – PB",   // cidade que aparece na assinatura
-    validadeDias: 30,
+    // duração de cada plano em meses (validade = meses x 30 dias)
+    meses: { "Mensal": 1, "Trimestral": 3, "Semestral": 6, "Aula avulsa / experimental": 1, "Consultoria online (mensal)": 1, "Consultoria online (trimestral)": 3 },
     // valores mensais por plano e frequência (2x, 3x, 5x)
     precos: {
       "Mensal":     { 2: 640, 3: 960, 5: 1600 },
@@ -229,9 +230,11 @@
     return s || "zero real";
   }
 
+  const mesesPlano = () => CONFIG.meses[$("plano").value] || 1;
+  // valor total do plano = valor mensal da tabela x meses
   function precoTabela() {
     const p = CONFIG.precos[$("plano").value];
-    return p ? p[$("freq").value] : 0;
+    return p ? p[$("freq").value] * mesesPlano() : 0;
   }
   function setValorTabela() { $("valor").value = precoTabela().toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
 
@@ -253,9 +256,11 @@
     const avulsa = plano.startsWith("Aula");
     const online = plano.startsWith("Consultoria");
     const freqTxt = $("freq").selectedOptions[0].textContent.split(" · ")[0];
-    const aulas = online ? "App + 1 chamada de vídeo" : avulsa ? "1 aula" : CONFIG.aulasPorFreq[$("freq").value] + " aulas";
+    const meses = mesesPlano();
+    const dias = meses * 30;
+    const aulas = online ? (meses > 1 ? meses + " chamadas de vídeo + app" : "App + 1 chamada de vídeo") : avulsa ? "1 aula" : (CONFIG.aulasPorFreq[$("freq").value] * meses) + " aulas" + (meses > 1 ? " (" + CONFIG.aulasPorFreq[$("freq").value] + " por mês)" : "");
     const ini = toDate($("inicio").value);
-    const fim = ini ? new Date(ini.getTime() + (CONFIG.validadeDias - 1) * 864e5) : null;
+    const fim = ini ? new Date(ini.getTime() + (dias - 1) * 864e5) : null;
 
     $("r-num").textContent = numero($("dataPag").value);
     $("r-aluno").textContent = aluno || "________________________";
@@ -263,7 +268,7 @@
     $("r-valor").textContent = brl(valor);
     $("r-valor2").textContent = brl(valor);
     $("r-extenso").textContent = extenso(valor);
-    $("r-plano").textContent = online ? (plano.includes("trimestral") ? "plano trimestral de consultoria online (parcela mensal)" : "plano mensal de consultoria online") : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
+    $("r-plano").textContent = online ? (plano.includes("trimestral") ? "plano trimestral de consultoria online" : "plano mensal de consultoria online") : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
     $("r-p").textContent = plano;
     $("r-m").textContent = $("modalidade").value;
     $("r-f").textContent = online ? "Ajustes mensais" : avulsa ? "—" : freqTxt;
@@ -275,6 +280,8 @@
     $("r-break").textContent = acr ? "Valor do plano " + brl(base) + " + acréscimo do cartão (" + Math.round(acr * 100) + "%) " + brl(valor - base) + " = " + brl(valor) + "." : "";
     $("r-dp").textContent = fmtData(toDate($("dataPag").value));
     $("r-ini").textContent = fmtData(ini);
+    $("r-val-t").textContent = "Validade: " + dias + " dias" + (meses > 1 ? " (" + meses + " meses)" : "");
+    document.querySelectorAll(".js-dias").forEach(e => e.textContent = dias + " dias");
     $("r-fim").textContent = fmtData(fim);
     $("r-local").textContent = CONFIG.cidade + ", " + fmtData(toDate($("dataPag").value));
     document.title = "Recibo " + (aluno ? "– " + aluno : "") + " | Fábio Clístenes";
@@ -293,7 +300,7 @@
       "Pagamento: " + r("r-pg") + " em " + r("r-dp"),
       ...($("r-break").hidden ? [] : [r("r-break")]),
       "",
-      "*VALIDADE: 30 DIAS* — de " + r("r-ini") + " a " + r("r-fim") + ".",
+      "*" + r("r-val-t").toUpperCase() + "* — de " + r("r-ini") + " a " + r("r-fim") + ".",
       "",
       "*Regras do acompanhamento*",
       ...[...document.querySelectorAll(".rules li")].map((li, i) => (i + 1) + ". " + li.textContent),
