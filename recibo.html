@@ -110,7 +110,7 @@
       <div><label for="modalidade">Modalidade</label>
         <select id="modalidade"><option>Presencial</option><option>Consultoria online</option><option>Dupla ou grupo</option></select></div>
       <div><label for="plano">Plano</label>
-        <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option><option>Consultoria online (mensal)</option></select></div>
+        <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option><option>Consultoria online (mensal)</option><option>Consultoria online (trimestral)</option></select></div>
       <div><label for="freq">Frequência</label>
         <select id="freq"><option value="2">2x por semana · 8 aulas</option><option value="3">3x por semana · 12 aulas</option><option value="5">5x por semana · 20 aulas</option></select></div>
       <div><label for="valor">Valor pago (R$)</label><input id="valor" type="text" inputmode="decimal"></div>
@@ -180,7 +180,8 @@
       "Trimestral": { 2: 608, 3: 912, 5: 1520 },
       "Semestral":  { 2: 576, 3: 864, 5: 1440 },
       "Aula avulsa / experimental": { 2: 80, 3: 80, 5: 80 },
-      "Consultoria online (mensal)": { 2: 200, 3: 200, 5: 200 }
+      "Consultoria online (mensal)": { 2: 200, 3: 200, 5: 200 },
+      "Consultoria online (trimestral)": { 2: 160, 3: 160, 5: 160 }
     },
     aulasPorFreq: { 2: 8, 3: 12, 5: 20 }
   };
@@ -253,7 +254,7 @@
     $("r-valor").textContent = brl(valor);
     $("r-valor2").textContent = brl(valor);
     $("r-extenso").textContent = extenso(valor);
-    $("r-plano").textContent = online ? "plano mensal de consultoria online" : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
+    $("r-plano").textContent = online ? (plano.includes("trimestral") ? "plano trimestral de consultoria online (parcela mensal)" : "plano mensal de consultoria online") : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
     $("r-p").textContent = plano;
     $("r-m").textContent = $("modalidade").value;
     $("r-f").textContent = online ? "Ajustes mensais" : avulsa ? "—" : freqTxt;
