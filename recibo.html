@@ -70,6 +70,8 @@
   .rows div:nth-last-child(-n+2) { border-bottom: 0; }
   .rows small { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
   .rows b { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .break { margin: -6px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+  .break[hidden] { display: none; }
   .validity { background: #eafcef; border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
   .validity b { font-family: var(--display); font-size: 17px; text-transform: uppercase; display: block; letter-spacing: .02em; }
   .rules h3 { font-family: var(--display); font-weight: 800; font-size: 16px; text-transform: uppercase; margin: 0 0 6px; letter-spacing: .04em; }
@@ -113,13 +115,13 @@
         <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option><option>Consultoria online (mensal)</option><option>Consultoria online (trimestral)</option></select></div>
       <div><label for="freq">Frequência</label>
         <select id="freq"><option value="2">2x por semana · 8 aulas</option><option value="3">3x por semana · 12 aulas</option><option value="5">5x por semana · 20 aulas</option></select></div>
-      <div><label for="valor">Valor pago (R$)</label><input id="valor" type="text" inputmode="decimal"></div>
+      <div><label for="valor">Valor do plano no Pix (R$)</label><input id="valor" type="text" inputmode="decimal"></div>
       <div><label for="pagamento">Forma de pagamento</label>
-        <select id="pagamento"><option>Pix</option><option>Dinheiro</option></select></div>
+        <select id="pagamento"><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão de débito">Cartão de débito (+2%)</option><option value="Crédito à vista">Crédito à vista (+4%)</option><option value="Crédito em 2x">Crédito em 2x (+8%)</option><option value="Crédito em 3x">Crédito em 3x (+8%)</option></select></div>
       <div><label for="dataPag">Data do pagamento</label><input id="dataPag" type="date"></div>
       <div><label for="inicio">Início do plano</label><input id="inicio" type="date"></div>
     </div>
-    <p class="tip">O valor é preenchido pela tabela de planos. Se der desconto, é só trocar.</p>
+    <p class="tip">O valor vem da tabela de planos. Se der desconto, é só trocar. No cartão, o acréscimo é somado sozinho.</p>
     <div class="actions">
       <button class="btn primary" type="button" id="pdf">Salvar em PDF</button>
       <button class="btn wa" type="button" id="wa">Copiar para WhatsApp</button>
@@ -146,6 +148,7 @@
         <div><small>Pagamento</small><b id="r-pg"></b></div>
         <div><small>Data do pagamento</small><b id="r-dp"></b></div>
       </div>
+      <p class="break" id="r-break" hidden></p>
       <div class="validity"><b>Validade: 30 dias</b>Este plano vale de <strong id="r-ini"></strong> a <strong id="r-fim"></strong>. As aulas devem ser realizadas dentro desse período.</div>
       <div class="rules">
         <h3>Regras do acompanhamento</h3>
@@ -156,7 +159,7 @@
           <li><strong>Cancelamento:</strong> aula cancelada com menos de 24 h de antecedência conta como realizada.</li>
           <li><strong>Viagens:</strong> avisando com antecedência, o aluno recebe um treino adaptado para fazer onde estiver.</li>
           <li><strong>Feriados:</strong> aulas em feriados são combinadas com antecedência.</li>
-          <li><strong>Pagamento:</strong> via Pix ou dinheiro, feito no início de cada ciclo para garantir o horário do aluno.</li>
+          <li><strong>Pagamento:</strong> feito no início de cada ciclo para garantir o horário do aluno. Pix ou dinheiro pelo valor da tabela; no cartão há acréscimo da taxa da maquininha (débito +2%, crédito à vista +4%, em até 3x +8%).</li>
           <li><strong>Uso de imagem:</strong> fotos e vídeos do aluno só são publicados com a sua autorização.</li>
         </ol>
       </div>
@@ -183,7 +186,9 @@
       "Consultoria online (mensal)": { 2: 200, 3: 200, 5: 200 },
       "Consultoria online (trimestral)": { 2: 160, 3: 160, 5: 160 }
     },
-    aulasPorFreq: { 2: 8, 3: 12, 5: 20 }
+    aulasPorFreq: { 2: 8, 3: 12, 5: 20 },
+    // acréscimo por forma de pagamento
+    acrescimo: { "Pix": 0, "Dinheiro": 0, "Cartão de débito": 0.02, "Crédito à vista": 0.04, "Crédito em 2x": 0.08, "Crédito em 3x": 0.08 }
   };
   /* ==================================================== */
 
@@ -239,7 +244,11 @@
   function update() {
     const aluno = $("aluno").value.trim();
     const cpf = $("cpf").value.trim();
-    const valor = parseValor($("valor").value);
+    const base = parseValor($("valor").value);
+    const pag = $("pagamento").value;
+    const acr = CONFIG.acrescimo[pag] || 0;
+    const valor = Math.round(base * (1 + acr) * 100) / 100;
+    const parc = (pag.match(/em (\d)x/) || [])[1];
     const plano = $("plano").value;
     const avulsa = plano.startsWith("Aula");
     const online = plano.startsWith("Consultoria");
@@ -261,7 +270,9 @@
     $("r-a").textContent = aulas;
     $("freq").disabled = avulsa || online;
     $("r-f-l").textContent = online ? "Acompanhamento" : "Frequência";
-    $("r-pg").textContent = $("pagamento").value;
+    $("r-pg").textContent = pag + (parc ? " de " + brl(valor / parc) : "");
+    $("r-break").hidden = !acr;
+    $("r-break").textContent = acr ? "Valor do plano " + brl(base) + " + acréscimo do cartão (" + Math.round(acr * 100) + "%) " + brl(valor - base) + " = " + brl(valor) + "." : "";
     $("r-dp").textContent = fmtData(toDate($("dataPag").value));
     $("r-ini").textContent = fmtData(ini);
     $("r-fim").textContent = fmtData(fim);
@@ -280,6 +291,7 @@
       "Plano: " + r("r-p") + " | Modalidade: " + r("r-m"),
       "Frequência: " + r("r-f") + " | " + r("r-a"),
       "Pagamento: " + r("r-pg") + " em " + r("r-dp"),
+      ...($("r-break").hidden ? [] : [r("r-break")]),
       "",
       "*VALIDADE: 30 DIAS* — de " + r("r-ini") + " a " + r("r-fim") + ".",
       "",
