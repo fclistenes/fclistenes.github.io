@@ -325,6 +325,12 @@
   fields.forEach(id => $(id).addEventListener("input", update));
   fields.forEach(id => $(id).addEventListener("change", update));
 
+  $("modalidade").addEventListener("change", () => {
+    const dupla = $("modalidade").value === "Dupla ou grupo";
+    if (dupla && $("pessoas").value === "1") $("pessoas").value = "2";
+    if (!dupla && $("pessoas").value !== "1") $("pessoas").value = "1";
+    setValorTabela(); update();
+  });
   $("pessoas").addEventListener("change", () => { if (+$("pessoas").value > 1 && !$("plano").value.startsWith("Consultoria")) { $("modalidade").value = "Dupla ou grupo"; update(); } });
   $("pdf").addEventListener("click", () => window.print());
   $("wa").addEventListener("click", async () => {
