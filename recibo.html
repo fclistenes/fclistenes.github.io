@@ -38,6 +38,7 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .full { grid-column: 1 / -1; }
   label { display: block; font-size: 13px; color: var(--muted-d); font-weight: 600; margin-bottom: 5px; }
+  select:disabled { opacity: .45; }
   input, select { width: 100%; font: inherit; font-size: 16px; color: var(--text-d); background: var(--navy); border: 1.5px solid var(--line-d); border-radius: 10px; padding: 11px 12px; }
   input:focus, select:focus { outline: none; border-color: var(--accent); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -109,7 +110,7 @@
       <div><label for="modalidade">Modalidade</label>
         <select id="modalidade"><option>Presencial</option><option>Consultoria online</option><option>Dupla ou grupo</option></select></div>
       <div><label for="plano">Plano</label>
-        <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option></select></div>
+        <select id="plano"><option>Mensal</option><option>Trimestral</option><option>Semestral</option><option>Aula avulsa / experimental</option><option>Consultoria online (mensal)</option></select></div>
       <div><label for="freq">Frequência</label>
         <select id="freq"><option value="2">2x por semana · 8 aulas</option><option value="3">3x por semana · 12 aulas</option><option value="5">5x por semana · 20 aulas</option></select></div>
       <div><label for="valor">Valor pago (R$)</label><input id="valor" type="text" inputmode="decimal"></div>
@@ -140,8 +141,8 @@
       <div class="rows">
         <div><small>Plano</small><b id="r-p"></b></div>
         <div><small>Modalidade</small><b id="r-m"></b></div>
-        <div><small>Frequência</small><b id="r-f"></b></div>
-        <div><small>Aulas no ciclo</small><b id="r-a"></b></div>
+        <div><small id="r-f-l">Frequência</small><b id="r-f"></b></div>
+        <div><small>Inclui</small><b id="r-a"></b></div>
         <div><small>Pagamento</small><b id="r-pg"></b></div>
         <div><small>Data do pagamento</small><b id="r-dp"></b></div>
       </div>
@@ -178,7 +179,8 @@
       "Mensal":     { 2: 640, 3: 960, 5: 1600 },
       "Trimestral": { 2: 608, 3: 912, 5: 1520 },
       "Semestral":  { 2: 576, 3: 864, 5: 1440 },
-      "Aula avulsa / experimental": { 2: 80, 3: 80, 5: 80 }
+      "Aula avulsa / experimental": { 2: 80, 3: 80, 5: 80 },
+      "Consultoria online (mensal)": { 2: 200, 3: 200, 5: 200 }
     },
     aulasPorFreq: { 2: 8, 3: 12, 5: 20 }
   };
@@ -239,8 +241,9 @@
     const valor = parseValor($("valor").value);
     const plano = $("plano").value;
     const avulsa = plano.startsWith("Aula");
+    const online = plano.startsWith("Consultoria");
     const freqTxt = $("freq").selectedOptions[0].textContent.split(" · ")[0];
-    const aulas = avulsa ? "1 aula" : CONFIG.aulasPorFreq[$("freq").value] + " aulas";
+    const aulas = online ? "App + 1 chamada de vídeo" : avulsa ? "1 aula" : CONFIG.aulasPorFreq[$("freq").value] + " aulas";
     const ini = toDate($("inicio").value);
     const fim = ini ? new Date(ini.getTime() + (CONFIG.validadeDias - 1) * 864e5) : null;
 
@@ -250,11 +253,13 @@
     $("r-valor").textContent = brl(valor);
     $("r-valor2").textContent = brl(valor);
     $("r-extenso").textContent = extenso(valor);
-    $("r-plano").textContent = avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
+    $("r-plano").textContent = online ? "plano mensal de consultoria online" : avulsa ? "pagamento de aula avulsa" : "plano " + plano.toLowerCase();
     $("r-p").textContent = plano;
     $("r-m").textContent = $("modalidade").value;
-    $("r-f").textContent = avulsa ? "—" : freqTxt;
+    $("r-f").textContent = online ? "Ajustes mensais" : avulsa ? "—" : freqTxt;
     $("r-a").textContent = aulas;
+    $("freq").disabled = avulsa || online;
+    $("r-f-l").textContent = online ? "Acompanhamento" : "Frequência";
     $("r-pg").textContent = $("pagamento").value;
     $("r-dp").textContent = fmtData(toDate($("dataPag").value));
     $("r-ini").textContent = fmtData(ini);
@@ -285,6 +290,10 @@
   }
 
   ["plano", "freq"].forEach(id => $(id).addEventListener("change", () => { setValorTabela(); update(); }));
+  $("plano").addEventListener("change", () => {
+    if ($("plano").value.startsWith("Consultoria")) { $("modalidade").value = "Consultoria online"; update(); }
+    else if ($("modalidade").value === "Consultoria online") { $("modalidade").value = "Presencial"; update(); }
+  });
   fields.forEach(id => $(id).addEventListener("input", update));
   fields.forEach(id => $(id).addEventListener("change", update));
 

@@ -146,6 +146,16 @@
   .teaser p { font-size: 14.5px; }
   .t-note { color: var(--muted-d); font-size: 13.5px !important; }
 
+  .plan-label { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+  .online { background: var(--ink); color: var(--text-d); border-radius: 14px; padding: 14px 16px; border-left: 6px solid var(--accent); display: flex; flex-direction: column; gap: 10px; }
+  .on-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .on-top h3 { font-size: 21px; }
+  .on-top b { font-family: var(--display); font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .on-top b small { font-size: 12px; color: var(--muted-d); font-family: var(--body); font-weight: 500; }
+  .checks-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13px; }
+  .checks-l li { display: flex; gap: 8px; }
+  .checks-l li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
   /* Combinados */
   .rules { display: flex; flex-direction: column; }
   .rule { display: grid; grid-template-columns: 28px 112px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line-l); align-items: start; font-size: 13px; }
@@ -327,7 +337,7 @@
       <div class="head"><h2 id="t5">Modalidades</h2><span class="slash">///</span></div>
       <div class="cards">
         <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M3 9v6M21 9v6M6.5 5v14M17.5 5v14"/></svg></span><div><h3>Presencial</h3><small>Academia · Condomínio · Casa</small><p>Estou ao seu lado em cada série, corrigindo técnica e ajustando a carga na hora.</p></div></div>
-        <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h3>Consultoria online</h3><small>App · Vídeos · Check-ins</small><p>Treino no app com vídeo de cada exercício, check-ins semanais e ajustes. Para quem tem rotina corrida ou treina sozinho.</p></div></div>
+        <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h3>Consultoria online</h3><small>App · Vídeos · Chamada mensal</small><p>Treino no app com vídeo de cada exercício, 1 chamada de vídeo por mês e ajustes mensais. Para quem tem rotina corrida ou treina sozinho.</p></div></div>
         <div class="mcard"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span><div><h3>Dupla ou grupo</h3><small>Treino compartilhado</small><p>Treine com amigo, parceiro(a) ou família, com atenção individual e valor dividido.</p></div></div>
       </div>
     </div>
@@ -354,14 +364,24 @@
   <section class="page" aria-labelledby="t7">
     <div class="page-body">
       <div class="head"><h2 id="t7">Planos</h2><span class="slash">///</span></div>
-      <p class="intro" id="plans-intro">Valores por mês, conforme a frequência semanal. Quanto maior o compromisso, menor o valor.</p>
+      <p class="intro" id="plans-intro">Valores por mês. No presencial, quanto maior o compromisso, menor o valor.</p>
       <div id="plans-full">
+        <p class="plan-label">Presencial</p>
         <div class="plans" id="plans"></div>
         <div class="trial" style="margin-top:12px"><div><h3>Aula experimental</h3><p class="muted" style="font-size:13px">Conheça o treino antes de fechar.</p></div><b id="trial"></b></div>
+        <p class="plan-label" style="margin-top:18px">Consultoria online</p>
+        <div class="online">
+          <div class="on-top"><h3>Mensal</h3><b id="online-price"></b></div>
+          <ul class="checks-l">
+            <li>Treino individual no app, com vídeo de cada exercício</li>
+            <li>1 chamada de vídeo por mês</li>
+            <li>Ajustes mensais no treino</li>
+          </ul>
+        </div>
       </div>
       <div class="teaser" id="plans-teaser" hidden>
         <div class="t-row"><b>Mensal</b><b>Trimestral</b><b>Semestral</b></div>
-        <p>Planos de <strong>2x, 3x ou 5x por semana</strong>, com desconto para quem fecha por mais tempo. Também tenho aula experimental para você conhecer o treino.</p>
+        <p>Planos presenciais de <strong>2x, 3x ou 5x por semana</strong>, com desconto para quem fecha por mais tempo, e <strong>consultoria online</strong> com chamada de vídeo e ajustes mensais. Também tenho aula experimental para você conhecer o treino.</p>
         <p class="t-note">Os valores são enviados depois da sua avaliação gratuita, junto com o plano que faz mais sentido para o seu objetivo.</p>
         <a class="cover-cta" href="#avaliacao">Fazer avaliação gratuita</a>
       </div>
@@ -466,6 +486,7 @@
         precos: { "2x · 8 aulas": "R$ 576", "3x · 12 aulas": "R$ 864", "5x · 20 aulas": "R$ 1.440" } }
     ],
     aulaExperimental: "R$ 80",
+    onlineMensal: "R$ 200",
     mostrarPrecos: false,   // false = esconde a tabela e mostra "valores após a avaliação"
     // Depoimentos reais de alunos, com autorização. Ex.: { texto: "...", autor: "Maria, 54 anos" }
     depoimentos: []
@@ -497,6 +518,7 @@
       '<p class="desc">' + esc(p.desc) + '</p><div class="prices">' + prices + '</div><p class="inc">' + esc(p.inclui) + '</p></div></div>';
   }).join("");
   document.getElementById("trial").textContent = CONFIG.aulaExperimental;
+  document.getElementById("online-price").innerHTML = esc(CONFIG.onlineMensal) + " <small>/mês</small>";
   if (!CONFIG.mostrarPrecos) {
     document.getElementById("plans-full").hidden = true;
     document.getElementById("plans-teaser").hidden = false;
