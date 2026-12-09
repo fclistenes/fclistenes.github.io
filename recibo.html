@@ -151,7 +151,7 @@
       <p class="break" id="r-break" hidden></p>
       <div class="validity"><b id="r-val-t">Validade: 30 dias</b>Este plano vale de <strong id="r-ini"></strong> a <strong id="r-fim"></strong>. As aulas devem ser realizadas dentro desse período.</div>
       <div class="rules">
-        <h3>Regras do acompanhamento</h3>
+        <h3>Regras do acompanhamento (presencial)</h3>
         <ol>
           <li><strong>Validade:</strong> o plano contratado vale por <span class="js-dias">30 dias</span> a partir da data de início. Aulas não realizadas nesse período não são acumuladas para o ciclo seguinte.</li>
           <li><strong>Faltas e reposição:</strong> falta avisada com 24 h de antecedência pode ser reposta na mesma semana, conforme a agenda.</li>
@@ -302,7 +302,7 @@
       "",
       "*" + r("r-val-t").toUpperCase() + "* — de " + r("r-ini") + " a " + r("r-fim") + ".",
       "",
-      "*Regras do acompanhamento*",
+      "*Regras do acompanhamento (presencial)*",
       ...[...document.querySelectorAll(".rules li")].map((li, i) => (i + 1) + ". " + li.textContent),
       "",
       r("r-local")
